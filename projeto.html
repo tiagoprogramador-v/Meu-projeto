@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MULTICOMÉRCIO - Marketplace</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f5f7;
+    color: #222;
+}
+
+header {
+    background: #102c50;
+    color: white;
+    padding: 20px 5%;
+}
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffbd39;
+}
+
+.pesquisa {
+    display: flex;
+    gap: 5px;
+}
+
+.pesquisa input {
+    padding: 12px;
+    width: 260px;
+    border: none;
+    border-radius: 5px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 5px;
+    background: #ffbd39;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+nav {
+    background: #173d69;
+    padding: 13px 5%;
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.banner {
+    background: linear-gradient(120deg,#102c50,#2476aa);
+    color: white;
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.banner h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.banner p {
+    margin-bottom: 20px;
+}
+
+.container {
+    padding: 35px 5%;
+}
+
+.titulo {
+    margin-bottom: 20px;
+    color: #102c50;
+}
+
+.categorias {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.categorias button {
+    background: white;
+    border: 1px solid #ddd;
+}
+
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 20px;
+}
+
+.produto {
+    background: white;
+    padding: 15px;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+.produto img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.produto h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.preco {
+    color: #087c43;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.loja {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.painel {
+    background: white;
+    padding: 25px;
+    border-radius: 9px;
+    margin-top: 35px;
+}
+
+.painel input, .painel select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.carrinho {
+    background: white;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 9px;
+}
+
+.item-carrinho {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+footer {
+    background: #102c50;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+}
+
+.oculto {
+    display: none;
+}
+
+@media(max-width:600px) {
+    .banner h1 {
+        font-size: 27px;
+    }
+
+    .pesquisa input {
+        width: 180px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="topo">
+        <div class="logo">MULTICOMÉRCIO</div>
+
+        <div class="pesquisa">
+            <input id="pesquisa"
+                   type="text"
+                   placeholder="Pesquisar produtos...">
+            <button onclick="pesquisar()">Pesquisar</button>
+        </div>
+
+        <button onclick="mostrarCarrinho()">
+            🛒 Carrinho (<span id="quantidade">0</span>)
+        </button>
+    </div>
+</header>
+
+<nav>
+    <a href="#inicio">Início</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#categorias">Categorias</a>
+    <a href="#vendedor">Vender</a>
+    <a href="#carrinho">Carrinho</a>
+</nav>
+
+<section class="banner" id="inicio">
+    <h1>Bem-vindo ao MULTICOMÉRCIO</h1>
+    <p>Um só lugar para comprar e vender de tudo.</p>
+    <button onclick="document.getElementById('produtos').scrollIntoView()">
+        Comprar agora
+    </button>
+</section>
+
+<main class="container">
+
+    <section id="categorias">
+        <h2 class="titulo">Categorias</h2>
+
+        <div class="categorias">
+            <button onclick="filtrar('Todos')">Todos</button>
+            <button onclick="filtrar('Tecnologia')">Tecnologia</button>
+            <button onclick="filtrar('Moda')">Moda</button>
+            <button onclick="filtrar('Casa')">Casa</button>
+            <button onclick="filtrar('Alimentação')">Alimentação</button>
+            <button onclick="filtrar('Beleza')">Beleza</button>
+        </div>
+    </section>
+
+    <section id="produtos">
+        <h2 class="titulo">Produtos disponíveis</h2>
+        <div class="produtos" id="listaProdutos"></div>
+    </section>
+
+    <section class="carrinho oculto" id="carrinho">
+        <h2>Meu carrinho</h2>
+        <div id="itensCarrinho"></div>
+        <h3 id="total">Total: 0 Kz</h3>
+        <button onclick="finalizarCompra()">Finalizar compra</button>
+        <button onclick="limparCarrinho()">Limpar carrinho</button>
+    </section>
+
+    <section class="painel" id="vendedor">
+        <h2 class="titulo">Área do comerciante</h2>
+        <p>Adicione os seus produtos à plataforma.</p>
+
+        <input id="nomeProduto" placeholder="Nome do produto">
+        <input id="precoProduto" type="number" placeholder="Preço em Kz">
+        <input id="imagemProduto" placeholder="URL da imagem">
+        <input id="nomeLoja" placeholder="Nome da sua loja">
+
+        <select id="categoriaProduto">
+            <option value="Tecnologia">Tecnologia</option>
+            <option value="Moda">Moda</option>
+            <option value="Casa">Casa</option>
+            <option value="Alimentação">Alimentação</option>
+            <option value="Beleza">Beleza</option>
+        </select>
+
+        <button onclick="adicionarProduto()">Publicar produto</button>
+    </section>
+
+</main>
+
+<footer>
+    <h2>MULTICOMÉRCIO</h2>
+    <p>O mercado de todos, num só lugar.</p>
+    <p>© 2026 MULTICOMÉRCIO - Todos os direitos reservados.</p>
+</footer>
+
+<script>
+
+let produtos = JSON.parse(localStorage.getItem("produtos")) || [
+    {
+        nome: "Smartphone",
+        preco: 150000,
+        categoria: "Tecnologia",
+        loja: "Loja Digital",
+        imagem: "https://placehold.co/300x200?text=Smartphone"
+    },
+    {
+        nome: "Relógio",
+        preco: 25000,
+        categoria: "Moda",
+        loja: "Moda Center",
+        imagem: "https://placehold.co/300x200?text=Relogio"
+    },
+    {
+        nome: "Sofá",
+        preco: 350000,
+        categoria: "Casa",
+        loja: "Casa Moderna",
+        imagem: "https://placehold.co/300x200?text=Sofa"
+    },
+    {
+        nome: "Perfume",
+        preco: 18000,
+        categoria: "Beleza",
+        loja: "Beauty Store",
+        imagem: "https://placehold.co/300x200?text=Perfume"
+    }
+];
+
+let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+function salvar() {
+    localStorage.setItem("produtos", JSON.stringify(produtos));
+    localStorage.setItem("carrinho", JSON.stringify(carrinho));
+}
+
+function formatarPreco(valor) {
+    return valor.toLocaleString("pt-AO") + " Kz";
+}
+
+function mostrarProdutos(lista = produtos) {
+    const area = document.getElementById("listaProdutos");
+
+    area.innerHTML = "";
+
+    lista.forEach((produto, indice) => {
+        area.innerHTML += `
+            <div class="produto">
+                <img src="${produto.imagem}"
+                     alt="${produto.nome}"
+                     onerror="this.src='https://placehold.co/300x200?text=Produto'">
+
+                <h3>${produto.nome}</h3>
+                <p class="loja">Loja: ${produto.loja}</p>
+                <p>${produto.categoria}</p>
+                <p class="preco">${formatarPreco(produto.preco)}</p>
+
+                <button onclick="adicionarCarrinho(${indice})">
+                    Adicionar ao carrinho
+                </button>
+            </div>
+        `;
+    });
+}
+
+function pesquisar() {
+    const termo = document.getElementById("pesquisa")
+        .value.toLowerCase();
+
+    const resultado = produtos.filter(p =>
+        p.nome.toLowerCase().includes(termo) ||
+        p.loja.toLowerCase().includes(termo)
+    );
+
+    mostrarProdutos(resultado);
+}
+
+function filtrar(categoria) {
+    if(categoria === "Todos") {
+        mostrarProdutos();
+    } else {
+        mostrarProdutos(
+            produtos.filter(p => p.categoria === categoria)
+        );
+    }
+}
+
+function adicionarProduto() {
+    const nome = document.getElementById("nomeProduto").value.trim();
+    const preco = Number(document.getElementById("precoProduto").value);
+    const imagem = document.getElementById("imagemProduto").value.trim();
+    const loja = document.getElementById("nomeLoja").value.trim();
+    const categoria = document.getElementById("categoriaProduto").value;
+
+    if(!nome || !preco || preco <= 0 || !loja) {
+        alert("Preencha o nome, preço válido e nome da loja.");
+        return;
+    }
+
+    produtos.push({
+        nome,
+        preco,
+        imagem: imagem || "https://placehold.co/300x200?text=Produto",
+        loja,
+        categoria
+    });
+
+    salvar();
+    mostrarProdutos();
+
+    document.getElementById("nomeProduto").value = "";
+    document.getElementById("precoProduto").value = "";
+    document.getElementById("imagemProduto").value = "";
+    document.getElementById("nomeLoja").value = "";
+
+    alert("Produto publicado nesta demonstração!");
+}
+
+function adicionarCarrinho(indice) {
+    carrinho.push(produtos[indice]);
+    salvar();
+    atualizarCarrinho();
+    alert("Produto adicionado ao carrinho!");
+}
+
+function atualizarCarrinho() {
+    const area = document.getElementById("itensCarrinho");
+    let total = 0;
+
+    area.innerHTML = "";
+
+    carrinho.forEach((produto, indice) => {
+        total += produto.preco;
+
+        area.innerHTML += `
+            <div class="item-carrinho">
+                ${produto.nome} - ${formatarPreco(produto.preco)}
+                <button onclick="removerItem(${indice})">
+                    Remover
+                </button>
+            </div>
+        `;
+    });
+
+    document.getElementById("total").innerText =
+        "Total: " + formatarPreco(total);
+
+    document.getElementById("quantidade").innerText =
+        carrinho.length;
+}
+
+function removerItem(indice) {
+    carrinho.splice(indice, 1);
+    salvar();
+    atualizarCarrinho();
+}
+
+function limparCarrinho() {
+    carrinho = [];
+    salvar();
+    atualizarCarrinho();
+}
+
+function mostrarCarrinho() {
+    document.getElementById("carrinho").classList.toggle("oculto");
+    atualizarCarrinho();
+    document.getElementById("carrinho").scrollIntoView();
+}
+
+function finalizarCompra() {
+    if(carrinho.length === 0) {
+        alert("O carrinho está vazio!");
+        return;
+    }
+
+    alert("Esta demonstração ainda não possui sistema de pagamento. É necessário integrar o backend e o pagamento antes de receber encomendas.");
+
+}
+
+mostrarProdutos();
+atualizarCarrinho();
+
+</script>
+
+</body>
+</html>
