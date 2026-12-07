@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de dispensados</title>
+      
+        <style>
+            body {
+                 font-family: arial,sans-serif;
+                 background: #f0f25f;
+                 margin: 0;
+                 padding: 20px;
+          }
+            .container  {
+                max-width: 1000px
+                margin: auto;
+                background: white;
+                padding: 25px;
+                border-radius: 10px;
+             }
+                h1 { 
+                    text-align: center;
+                    color: #173b68;
+            }
+             input, button {
+                padding: 10px;
+                margin: 5px;
+                border-radius: 5px;
+                border: 1px solid #ccc;
+              } 
+            button {
+                background: #173b68;
+                color: white;
+                cursor: pointer;
+                }
+            button:hover {
+                background: #286a5;
+                }
+                <table> {
+                    withd: 100%;
+                    border-collapse: collapse;
+                    margin-stop: 20px;
+                }
+                th, td {
+                    border: 1px solid #ddd;
+                    padding: 12px;
+                    text-align: left;
+                 }
+                 th {
+                    background: #173b68;
+                    color: white;
+                }
+                  tr:nth-child(even) {
+                     background: #f2f2f2;
+                }
+                .pesquisa {
+                    width: 90%;
+                    margin-top: 15px;
+                }
+             </style>
+                    
+</head>
+<body>
+<div class="container">
+      <h1>lista de dispensados</h1>
+      <p>gestão e consulta de alunos dispensados.</p>
+      
+      <h3>adicionar dispensados</h3>    
+      
+      <input type="text" id="nome" placeholder="nome do aluno">
+      <input type="text" id="turma" placeholder="turma">
+      <input type="text" id="disciplina" placeholder="disciplina">
+      <input type="text" id="motivo" placeholder="motivo">
+      <input type="date" id="data">
+
+      <button onclick="adicionarAluno()">adicionar</button>
+
+      <h3>pesquisar dispensados</h3>
+      <input
+            type="text" 
+            class="pesquisa"
+            id="pesquisa"
+            placeholder="pesquisar por nome...">
+        <table>
+            <thead>
+                <tr>
+                    <th>numero</th>
+                    <th>nome</th>
+                    <th>turma</th>
+                     <th>disciplina</th>
+                      <th>motivo</th>
+                       <th>data</th>
+                   </tr>
+            </thead>
+            <tbody id="lista"
+             <tr> 
+                 <td>1</td>     
+                 <td>joão carlos</td>
+                 <td>11ª informática</td> 
+                 <td>matemática</td> 
+                 <td>dispensa académica</td> 
+                 <td>2026-12-01</td>
+              </tr>
+            <tr> 
+                <td>2</td> 
+                <td>Joaquim Nkole</td>
+                <td>11º informática</td>
+                <td>portugues</td>
+                <td>dispensa academica</td> 
+                <td>2026-12-02</td> 
+                
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <script>
+      
+        function adicionarAluno() {
+
+            let nome = document.getElementById("nome").value;
+            
+            let turma = document.getElementById("turma").value;
+            
+            let disciplina = document.getElementById("disciplina").value;
+            
+            let data = document.getElementById("data").value;
+
+    if (!nome || !turma || !disciplina || !motivo || !motivo) {
+        alert("preencha todos os campos!");
+        return;
+     }   
+    let tabela = document.getElementById("lista")
+
+    let linha = tabela.insertRow();
+
+    linha.insertcell(0).innertext = tabela.rows.length;
+    linha.insertcell(1).innertext = nome;
+    linha.insertcell(2).innertext = turma;
+    linha.insertcell(3).innertext = disciplina;
+    linha.insertcell(0).innertext = motivo;
+    linha.insertcell(0).innertext = data;
+
+    documents.querySelectoryAll("input").forEach(campo=> {
+        campo.value ="";
+    });
+  }
+  function pesquisarAluno() {
+    let pesquisa = document.getElementById("pesquisa").value.toLwoerCase();
+
+        let linha = document.getElementById("pesquisa").rows
+        for (let i = 0; i < linhas.length; i++) {
+            let nome = linhas [i].innerText.toLowerCase();
+            linhas[i].style.display =
+              nome.includes(pesquisa)  ? "" : "none";
+         }
+    }
+  </script>                    
+
+ </body>
+</html>
